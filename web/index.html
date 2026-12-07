@@ -488,8 +488,9 @@ $('langSel').innerHTML = LANG_ORDER.map(k => '<option value="' + k + '">' + STR[
 /* ---------------------------- Save data ---------------------------- */
 const KEY = 'flagwars_ludo_v2';
 /* Player country: picked at random on every fresh load so the game never opens on Egypt
-   and reads global. Egypt stays in COUNTRIES so a player can still pick it with Change. */
-const PICK_POOL = COUNTRIES.filter(c => c.code !== 'EG');
+   or Saudi Arabia and reads global. Both stay in COUNTRIES so a player can still pick
+   them by hand with Change. */
+const PICK_POOL = COUNTRIES.filter(c => c.code !== 'EG' && c.code !== 'SA');
 const pickCountry = () => PICK_POOL[Math.floor(Math.random() * PICK_POOL.length)].code;
 let S = { lang:'en', country:pickCountry(), unlocked:1, stars:{}, wins:0, games:0, points:0, sound:true, sel:1 };
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
